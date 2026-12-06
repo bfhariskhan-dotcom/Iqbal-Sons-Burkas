@@ -1,0 +1,6 @@
+{
+  "name": "Iqbal Sons Burkas - Luxury Abayas & Modest Wear",
+  "description": "Official online boutique for Iqbal Sons Burkas. Explore premium luxury burkas, printed abayas, fancy embroidered abayas, and bridal kaftans with 100% free nationwide delivery across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

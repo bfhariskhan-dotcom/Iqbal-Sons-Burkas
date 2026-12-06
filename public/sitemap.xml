@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Homepage -->
+  <url>
+    <loc>https://iqbalsonsburkas.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://i.ibb.co/SXc9Z0cD/Whats-App-Image-2026-02-18-at-3-42-18-PM.jpg</image:loc>
+      <image:title>Iqbal Sons Burkas – Luxury Abayas and Burkas Pakistan</image:title>
+    </image:image>
+  </url>
+
+  <!-- Shop Collections -->
+  <url>
+    <loc>https://iqbalsonsburkas.com/shop</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About & Fabric Sizing Guide -->
+  <url>
+    <loc>https://iqbalsonsburkas.com/guide</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Client Reviews -->
+  <url>
+    <loc>https://iqbalsonsburkas.com/reviews</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Nationwide Delivery 250+ Cities Directory -->
+  <url>
+    <loc>https://iqbalsonsburkas.com/delivery-locations</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

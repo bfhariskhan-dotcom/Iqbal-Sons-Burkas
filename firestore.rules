@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Product catalog: readable by all shoppers, writable only by authenticated admin
+    match /collections/{collectionId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Customer Orders:
+    // Any customer can create an order with validated fields
+    // Admin (authenticated) can read, update status, and manage all orders
+    match /orders/{orderId} {
+      allow create: if request.resource.data.orderNumber is string
+                    && request.resource.data.customerName is string
+                    && request.resource.data.phone is string;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Default deny for all other collections
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

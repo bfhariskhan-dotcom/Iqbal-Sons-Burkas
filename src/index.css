@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #BFB27E;
+  --gold-dark: #9E915D;
+  --gold-light: #F4F1E6;
+  --gold-border: #E6E0CC;
+  --dark: #111111;
+  --dark-soft: #1D1D1D;
+  --bg: #FAFAFA;
+  --soft: #FFFFFF;
+  --border: #EAE5D9;
+  --text-muted: #777777;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lightweight GPU-Composited Marquee for Top Announcement Bar */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+/* Loading bar animation */
+@keyframes loadBar {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.animate-load-bar {
+  animation: loadBar 1.5s infinite ease-in-out alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-scroll {
+    animation: none;
+  }
+}
