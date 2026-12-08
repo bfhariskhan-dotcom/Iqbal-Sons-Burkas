@@ -12,7 +12,7 @@ export const TopBar: React.FC = () => {
 
   return (
     <div
-      className="bg-[#111111] text-[#BFB27E] py-2 text-[10px] sm:text-xs font-medium tracking-widest uppercase border-b border-[#222222] relative z-40 overflow-hidden select-none"
+      className="bg-gradient-to-r from-[#111111] via-[#261E14] to-[#111111] text-[#E5C97B] py-2 text-[10px] sm:text-xs font-medium tracking-widest uppercase border-b border-[#C59B41]/30 relative z-40 overflow-hidden select-none"
       style={{ contain: 'layout paint' }}
     >
       <div className="flex animate-marquee-scroll whitespace-nowrap">
@@ -21,7 +21,7 @@ export const TopBar: React.FC = () => {
           {marqueeItems.map((item, idx) => (
             <span key={`m1-${idx}`} className="inline-flex items-center gap-2">
               <span>{item}</span>
-              <span className="text-[#8C7E4B] opacity-40">•</span>
+              <span className="text-[#8C681B] opacity-40">•</span>
             </span>
           ))}
         </div>
@@ -31,7 +31,7 @@ export const TopBar: React.FC = () => {
           {marqueeItems.map((item, idx) => (
             <span key={`m2-${idx}`} className="inline-flex items-center gap-2">
               <span>{item}</span>
-              <span className="text-[#8C7E4B] opacity-40">•</span>
+              <span className="text-[#8C681B] opacity-40">•</span>
             </span>
           ))}
         </div>

@@ -28,7 +28,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       >
         <button
           onClick={() => setIsZoomed(!isZoomed)}
-          className="w-11 h-11 rounded-full bg-[#BFB27E] text-[#111111] hover:bg-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
+          className="w-11 h-11 rounded-full bg-[#C59B41] text-[#111111] hover:bg-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
           title={isZoomed ? "Zoom out" : "Zoom in"}
         >
           {isZoomed ? <ZoomOut className="w-5 h-5" /> : <ZoomIn className="w-5 h-5" />}
@@ -39,7 +39,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           download="iqbal-sons-burka-design.jpg"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-11 h-11 rounded-full bg-[#BFB27E] text-[#111111] hover:bg-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
+          className="w-11 h-11 rounded-full bg-[#C59B41] text-[#111111] hover:bg-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
           title="Download original high-res image"
         >
           <Download className="w-5 h-5" />

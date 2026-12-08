@@ -93,7 +93,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:text-[#BFB27E] transition-colors cursor-pointer bg-white px-3.5 py-1.5 rounded-full border border-[#EAE5D9] shadow-2xs shrink-0"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:text-[#C59B41] transition-colors cursor-pointer bg-white px-3.5 py-1.5 rounded-full border border-[#E4D7BA] shadow-2xs shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Collection
           </button>
@@ -113,7 +113,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
         <button
           onClick={handleShare}
-          className="flex items-center gap-1.5 text-xs text-[#777777] hover:text-[#111111] transition-colors bg-white px-3 py-1.5 rounded-full border border-[#EAE5D9] cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 text-xs text-[#777777] hover:text-[#111111] transition-colors bg-white px-3 py-1.5 rounded-full border border-[#E4D7BA] cursor-pointer shrink-0"
         >
           {copiedLink ? (
             <>
@@ -122,7 +122,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
             </>
           ) : (
             <>
-              <Share2 className="w-3.5 h-3.5 text-[#BFB27E]" />
+              <Share2 className="w-3.5 h-3.5 text-[#C59B41]" />
               <span className="text-[10px] uppercase font-medium">Share</span>
             </>
           )}
@@ -141,11 +141,11 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
           <meta itemProp="name" content="Iqbal Sons Burkas" />
         </div>
 
-        <div className="bg-white border border-[#EAE5D9] rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm flex flex-col md:flex-row gap-6 md:gap-10 lg:gap-12">
+        <div className="bg-white border border-[#E4D7BA] rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm flex flex-col md:flex-row gap-6 md:gap-10 lg:gap-12">
           
           {/* LEFT: Full Uncropped Image Gallery on Soft Studio Gradient */}
           <div className="w-full md:w-[48%] flex-none">
-            <div className="relative w-full h-[390px] sm:h-[480px] md:h-[540px] rounded-xl md:rounded-2xl overflow-hidden border border-[#EAE5D9] bg-gradient-to-b from-[#FAF7F0] via-[#F2EADF] to-[#E8DFCE] flex items-center justify-center p-1 sm:p-2 group select-none shadow-2xs">
+            <div className="relative w-full h-[390px] sm:h-[480px] md:h-[540px] rounded-xl md:rounded-2xl overflow-hidden border border-[#E4D7BA] bg-[radial-gradient(circle_at_50%_35%,#FFFDF8_0%,#F5EDE0_62%,#EADCC1_100%)] flex items-center justify-center p-1 sm:p-2 group select-none shadow-2xs">
               <img
                 itemProp="image"
                 src={currentImage}
@@ -162,14 +162,14 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                   <button
                     onClick={handlePrevImage}
                     aria-label="Previous Image"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/95 border border-[#EAE5D9] text-[#111111] flex items-center justify-center shadow-md hover:bg-[#BFB27E] hover:text-white transition-colors cursor-pointer z-10"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/95 border border-[#E4D7BA] text-[#111111] flex items-center justify-center shadow-md hover:bg-gradient-to-r hover:from-[#E6CA7A] hover:to-[#C59B41] hover:text-[#111111] transition-all cursor-pointer z-10"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleNextImage}
                     aria-label="Next Image"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/95 border border-[#EAE5D9] text-[#111111] flex items-center justify-center shadow-md hover:bg-[#BFB27E] hover:text-white transition-colors cursor-pointer z-10"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/95 border border-[#E4D7BA] text-[#111111] flex items-center justify-center shadow-md hover:bg-gradient-to-r hover:from-[#E6CA7A] hover:to-[#C59B41] hover:text-[#111111] transition-all cursor-pointer z-10"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -179,14 +179,14 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               {/* Zoom Trigger Button */}
               <button
                 onClick={() => onOpenLightbox(currentImage)}
-                className="absolute bottom-2.5 right-2.5 bg-white/95 w-8 h-8 md:w-9 md:h-9 rounded-full border border-[#EAE5D9] flex items-center justify-center text-[#111111] shadow-md hover:bg-[#BFB27E] hover:text-white transition-colors cursor-pointer"
+                className="absolute bottom-2.5 right-2.5 bg-white/95 w-8 h-8 md:w-9 md:h-9 rounded-full border border-[#E4D7BA] flex items-center justify-center text-[#111111] shadow-md hover:bg-gradient-to-r hover:from-[#E6CA7A] hover:to-[#C59B41] hover:text-[#111111] transition-all cursor-pointer"
                 title="Zoom image in full screen"
               >
                 <ZoomIn className="w-3.5 h-3.5 md:w-4 md:h-4" />
               </button>
 
               {/* Advance Pay Tag */}
-              <div className="absolute top-2.5 left-2.5 bg-[#111111] text-[#BFB27E] text-[8px] md:text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-md">
+              <div className="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] text-[#E5C97B] border border-[#C59B41]/40 text-[8px] md:text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-md">
                 Rs. 100 OFF on Advance Pay
               </div>
             </div>
@@ -198,8 +198,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                   <span className="font-semibold text-[#111111]">
                     Selected Print: Photo {selectedImageIndex + 1} of {product.images.length}
                   </span>
-                  <span className="text-[#8C7E4B] flex items-center gap-1 font-semibold">
-                    <CheckCircle2 className="w-3 h-3 text-[#BFB27E] flex-none" /> Tap photo to choose design
+                  <span className="text-[#8C681B] flex items-center gap-1 font-semibold">
+                    <CheckCircle2 className="w-3 h-3 text-[#C59B41] flex-none" /> Tap photo to choose design
                   </span>
                 </div>
                 <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
@@ -209,8 +209,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                       onClick={() => setSelectedImageIndex(idx)}
                       className={`relative w-16 h-20 md:w-18 md:h-22 rounded-xl overflow-hidden flex-none border-2 bg-gradient-to-b from-[#FAF7F0] to-[#EAE1D0] flex items-center justify-center transition-all cursor-pointer ${
                         selectedImageIndex === idx
-                          ? 'border-[#111111] ring-2 ring-[#BFB27E] opacity-100 shadow-md'
-                          : 'border-[#EAE5D9] opacity-65 hover:opacity-100 hover:border-[#BFB27E]'
+                          ? 'border-[#111111] ring-2 ring-[#C59B41] opacity-100 shadow-md'
+                          : 'border-[#E4D7BA] opacity-65 hover:opacity-100 hover:border-[#C59B41]'
                       }`}
                     >
                       <img
@@ -220,7 +220,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                         className="w-full h-full object-contain"
                       />
                       {selectedImageIndex === idx && (
-                        <span className="absolute bottom-1 right-1 bg-[#111111] text-[#BFB27E] text-[8px] font-bold px-1.5 py-0.2 rounded-full">
+                        <span className="absolute bottom-1 right-1 bg-[#111111] text-[#C59B41] text-[8px] font-bold px-1.5 py-0.2 rounded-full">
                           Active
                         </span>
                       )}
@@ -235,7 +235,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
           <div className="w-full md:w-[52%] flex flex-col justify-between">
             <div>
               {/* Category Label */}
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C7E4B] inline-block mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C681B] inline-block mb-1.5">
                 {product.category}
               </span>
 
@@ -259,7 +259,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                 <link itemProp="availability" href="https://schema.org/InStock" />
                 <link itemProp="itemCondition" href="https://schema.org/NewCondition" />
 
-                <span className="font-serif text-2xl md:text-3xl font-bold text-[#BFB27E] tabular-nums">
+                <span className="font-serif text-2xl md:text-3xl font-bold text-[#9B7421] tabular-nums">
                   Rs {product.price.toLocaleString()}
                 </span>
                 {product.oldPrice && (
@@ -268,16 +268,16 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                   </span>
                 )}
                 {discountAmount > 0 && (
-                  <span className="bg-[#BFB27E]/20 text-[#8C7E4B] text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider tabular-nums">
+                  <span className="bg-gradient-to-r from-[#F9F1DC] to-[#EFE0BA] border border-[#C59B41]/35 text-[#8C681B] text-[9px] md:text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider tabular-nums">
                     Save Rs {discountAmount.toLocaleString()}
                   </span>
                 )}
               </div>
 
               {/* Selected Print Confirmation */}
-              <div className="bg-[#FAF8F2] border border-[#EAE5D9] rounded-xl p-2.5 mb-4 flex items-center justify-between text-xs">
+              <div className="bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#E4D7BA] rounded-xl p-2.5 mb-4 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-12 rounded-lg bg-gradient-to-b from-[#FAF7F0] to-[#EAE1D0] border border-[#BFB27E]/40 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-10 h-12 rounded-lg bg-[radial-gradient(circle_at_50%_35%,#FFFDF8_0%,#F2E8D5_100%)] border border-[#C59B41]/45 flex items-center justify-center shrink-0 overflow-hidden">
                     <img
                       src={currentImage}
                       alt={`Selected design for ${product.name}`}
@@ -289,12 +289,12 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                     <b className="text-[11px] text-[#111111] uppercase">This exact photo design will be added to your order</b>
                   </div>
                 </div>
-                <CheckCircle2 className="w-4 h-4 text-[#BFB27E] flex-none" />
+                <CheckCircle2 className="w-4 h-4 text-[#9B7421] flex-none" />
               </div>
 
               {/* Fabric Specs */}
-              <div className="bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl p-3 mb-5 flex items-start gap-2.5">
-                <Layers className="w-4 h-4 text-[#BFB27E] mt-0.5 flex-none" />
+              <div className="bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl p-3 mb-5 flex items-start gap-2.5">
+                <Layers className="w-4 h-4 text-[#C59B41] mt-0.5 flex-none" />
                 <div className="text-xs">
                   <b className="text-[#111111] uppercase tracking-wider text-[10px] block">Fabric &amp; Material</b>
                   <span itemProp="material" className="text-[#666666] leading-relaxed">
@@ -308,7 +308,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                 <label className="text-[11px] font-bold uppercase tracking-wider text-[#111111]">
                   Quantity:
                 </label>
-                <div className="flex items-center border border-[#EAE5D9] rounded-full bg-[#FAFAFA] p-0.5 md:p-1">
+                <div className="flex items-center border border-[#E4D7BA] rounded-full bg-[#FAFAFA] p-0.5 md:p-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -339,7 +339,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                     });
                     onAddToCart(product, currentImage, quantity);
                   }}
-                  className="flex-1 bg-white border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#BFB27E] py-3.5 px-3 md:px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+                  className="flex-1 bg-gradient-to-r from-[#FFFFFF] to-[#FAF4E6] border border-[#C59B41]/60 text-[#111111] hover:from-[#161310] hover:to-[#272017] hover:text-[#E5C97B] hover:border-[#C59B41] py-3.5 px-3 md:px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer whitespace-nowrap"
                 >
                   <ShoppingBag className="w-4 h-4" /> Add to Cart
                 </button>
@@ -350,14 +350,14 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                     trackAddToCart(product, quantity);
                     onBuyNow(product, currentImage, quantity);
                   }}
-                  className="flex-1 bg-[#111111] border border-[#111111] text-[#BFB27E] hover:bg-[#BFB27E] hover:text-[#111111] hover:border-[#BFB27E] py-3.5 px-3 md:px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                  className="flex-1 bg-gradient-to-r from-[#E6CA7A] via-[#C59B41] to-[#9E7622] border border-[#9E7622] text-[#111111] hover:from-[#161310] hover:via-[#2A2217] hover:to-[#111111] hover:text-[#E5C97B] hover:border-[#C59B41] py-3.5 px-3 md:px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer whitespace-nowrap"
                 >
                   <Zap className="w-4 h-4 fill-current" /> Buy Now
                 </button>
               </div>
 
               {/* Description Box */}
-              <div className="border-t border-[#EAE5D9] pt-4 md:pt-5">
+              <div className="border-t border-[#E4D7BA] pt-4 md:pt-5">
                 <h2 className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Product Description &amp; Details
                 </h2>
@@ -370,9 +370,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               </div>
 
               {/* Per-Product Sizing, Quality & Nationwide Delivery Specs (SEO Rich Structured Text) */}
-              <div className="mt-4 bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl p-3.5 space-y-2 text-[11px] text-[#555555]">
+              <div className="mt-4 bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl p-3.5 space-y-2 text-[11px] text-[#555555]">
                 <h3 className="text-[10px] font-bold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
-                  <Ruler className="w-3.5 h-3.5 text-[#BFB27E]" /> Sizing, Craftsmanship &amp; Delivery Details
+                  <Ruler className="w-3.5 h-3.5 text-[#C59B41]" /> Sizing, Craftsmanship &amp; Delivery Details
                 </h3>
                 <ul className="space-y-1 text-[11px] leading-relaxed">
                   <li>
@@ -391,18 +391,18 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               </div>
 
               {/* 100% Free Nationwide Delivery & Guarantee Callout */}
-              <div className="mt-4 bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-xl p-3 text-[10px] md:text-xs text-[#111111] space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#8C7E4B] uppercase tracking-wider text-[11px] md:text-xs">
-                  <Truck className="w-4 h-4 text-[#BFB27E] flex-none" />
+              <div className="mt-4 bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-xl p-3 text-[10px] md:text-xs text-[#111111] space-y-2">
+                <div className="flex items-center gap-2 font-bold text-[#8C681B] uppercase tracking-wider text-[11px] md:text-xs">
+                  <Truck className="w-4 h-4 text-[#C59B41] flex-none" />
                   <span>FREE DELIVERY ALL OVER PAKISTAN</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-[10px] text-[#555555] pt-1.5 border-t border-[#EAE5D9]">
+                <div className="grid grid-cols-2 gap-2 text-[10px] text-[#555555] pt-1.5 border-t border-[#E4D7BA]">
                   <div className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-emerald-600 flex-none" />
                     <span>Rs. 0 Shipping Charges Nationwide</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#BFB27E] flex-none" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C59B41] flex-none" />
                     <span>Cash on Delivery (COD) Available</span>
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
           </div>
         </div>
 
-        {/* Related Abayas (Uncropped on White) */}
+        {/* Related Abayas (Uncropped on Soft Studio Gradient) */}
         {related.length > 0 && (
           <div className="mt-10 md:mt-12">
             <h3 className="font-serif text-xl md:text-2xl font-bold text-[#111111] text-center uppercase tracking-wider mb-5 md:mb-6">
@@ -422,9 +422,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                 <div
                   key={rel.id}
                   onClick={() => onSelectProduct(rel)}
-                  className="bg-white rounded-2xl border border-[#EAE5D9] p-2.5 md:p-3 overflow-hidden cursor-pointer hover:border-[#BFB27E] transition-colors group"
+                  className="bg-gradient-to-b from-white to-[#FCF9F3] rounded-2xl border border-[#E4D7BA] p-2.5 md:p-3 overflow-hidden cursor-pointer hover:border-[#C59B41] transition-colors group"
                 >
-                  <div className="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-gradient-to-b from-[#FAF7F0] via-[#F2EADF] to-[#E8DFCE] flex items-center justify-center border border-[#EAE5D9]">
+                  <div className="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-[radial-gradient(circle_at_50%_35%,#FFFDF8_0%,#F5EDE0_62%,#EADCC1_100%)] flex items-center justify-center border border-[#E4D7BA]">
                     <img
                       src={rel.thumbnail || rel.images[0]}
                       alt={`${rel.name} - ${rel.category} | Iqbal Sons Burkas`}
@@ -437,7 +437,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                   <h4 className="text-[11px] md:text-xs font-bold text-[#111111] uppercase tracking-wide truncate">
                     {rel.name}
                   </h4>
-                  <p className="text-[11px] md:text-xs font-bold text-[#BFB27E] mt-0.5 tabular-nums">
+                  <p className="text-[11px] md:text-xs font-bold text-[#9B7421] mt-0.5 tabular-nums">
                     Rs {rel.price.toLocaleString()}
                   </p>
                 </div>

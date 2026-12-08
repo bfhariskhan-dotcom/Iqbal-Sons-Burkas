@@ -34,16 +34,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
       {/* Slide-over panel */}
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10 w-full sm:w-auto">
-        <div className="w-full sm:w-[420px] max-w-full bg-[#FAFAFA] border-l border-[#EAE5D9] shadow-2xl flex flex-col justify-between h-full">
+        <div className="w-full sm:w-[420px] max-w-full bg-[#FAFAFA] border-l border-[#E4D7BA] shadow-2xl flex flex-col justify-between h-full">
           
           {/* Drawer Header - Guaranteed Single Line on Mobile */}
-          <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-white border-b border-[#EAE5D9] flex items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-gradient-to-r from-[#FFFFFF] via-[#FCF9F2] to-[#FFFFFF] border-b border-[#E4D7BA] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#BFB27E] shrink-0" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#9B7421] shrink-0" />
               <h2 className="font-serif text-sm sm:text-base md:text-lg font-bold text-[#111111] uppercase tracking-wider whitespace-nowrap">
                 Shopping Bag
               </h2>
-              <span className="text-[10px] sm:text-[11px] font-bold bg-[#FAF6EC] border border-[#BFB27E]/30 text-[#8C7E4B] px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+              <span className="text-[10px] sm:text-[11px] font-bold bg-gradient-to-r from-[#F9F1DC] to-[#EFE0BA] border border-[#C59B41]/35 text-[#8C681B] px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
                 {totalItems} {totalItems === 1 ? 'item' : 'items'}
               </span>
             </div>
@@ -51,7 +51,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               onClick={onClose}
               aria-label="Close Shopping Bag"
-              className="w-8 h-8 rounded-full bg-[#FAFAFA] border border-[#EAE5D9] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full bg-[#FAFAFA] border border-[#E4D7BA] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -61,7 +61,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {cart.length === 0 ? (
               <div className="text-center py-20">
-                <div className="w-16 h-16 rounded-full bg-white border border-[#EAE5D9] flex items-center justify-center mx-auto mb-4 text-[#BFB27E]">
+                <div className="w-16 h-16 rounded-full bg-white border border-[#E4D7BA] flex items-center justify-center mx-auto mb-4 text-[#C59B41]">
                   <ShoppingBag className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-base font-bold text-[#111111] uppercase tracking-wider">
@@ -72,7 +72,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </p>
                 <button
                   onClick={onClose}
-                  className="mt-5 px-6 py-2.5 bg-[#111111] text-[#BFB27E] text-xs font-bold uppercase tracking-widest rounded-full cursor-pointer hover:bg-[#BFB27E] hover:text-[#111111] transition-all"
+                  className="mt-5 px-6 py-2.5 bg-gradient-to-r from-[#E6CA7A] via-[#C59B41] to-[#9E7622] text-[#111111] text-xs font-bold uppercase tracking-widest rounded-full cursor-pointer hover:from-[#161310] hover:to-[#272017] hover:text-[#E5C97B] transition-all shadow-sm"
                 >
                   Start Shopping
                 </button>
@@ -81,12 +81,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               cart.map((item, index) => (
                 <div 
                   key={`${item.id}-${index}`}
-                  className="bg-white border border-[#EAE5D9] rounded-2xl p-3.5 flex gap-3.5 shadow-2xs"
+                  className="bg-white border border-[#E4D7BA] rounded-2xl p-3.5 flex gap-3.5 shadow-2xs"
                 >
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-20 h-24 rounded-xl object-cover border border-[#EAE5D9] flex-none bg-[#FAFAFA]"
+                    className="w-20 h-24 rounded-xl object-cover border border-[#E4D7BA] flex-none bg-[#FAFAFA]"
                   />
 
                   <div className="flex-1 flex flex-col justify-between">
@@ -95,14 +95,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         {item.name}
                       </h4>
 
-                      <div className="text-xs font-bold text-[#BFB27E] mt-1">
+                      <div className="text-xs font-bold text-[#C59B41] mt-1">
                         Rs {item.price.toLocaleString()}
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-[#F5F2EA]">
                       {/* Qty Counter */}
-                      <div className="flex items-center border border-[#EAE5D9] rounded-full bg-[#FAFAFA] px-1 py-0.5">
+                      <div className="flex items-center border border-[#E4D7BA] rounded-full bg-[#FAFAFA] px-1 py-0.5">
                         <button
                           onClick={() => onUpdateQty(index, -1)}
                           className="w-5 h-5 rounded-full bg-white text-[#111111] text-xs flex items-center justify-center font-bold hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
@@ -136,7 +136,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {/* Drawer Footer */}
           {cart.length > 0 && (
-            <div className="p-5 bg-white border-t border-[#EAE5D9] space-y-3">
+            <div className="p-5 bg-gradient-to-b from-[#FFFFFF] to-[#FAF5E8] border-t border-[#E4D7BA] space-y-3">
               {/* Free Delivery Callout */}
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between text-xs text-emerald-900 font-semibold">
                 <span className="flex items-center gap-1.5">
@@ -149,8 +149,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Advance Pay discount notice */}
-              <div className="bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl p-2.5 flex items-center gap-2 text-[11px] text-[#555555]">
-                <Tag className="w-4 h-4 text-[#BFB27E] flex-none" />
+              <div className="bg-gradient-to-r from-[#FFFDF8] to-[#F5ECDA] border border-[#E4D7BA] rounded-xl p-2.5 flex items-center gap-2 text-[11px] text-[#555555]">
+                <Tag className="w-4 h-4 text-[#9B7421] flex-none" />
                 <span>Pay via <b>JazzCash / Easypaisa / Bank Transfer</b> for flat <b>Rs. 100 OFF</b></span>
               </div>
 
@@ -159,7 +159,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span className="font-semibold text-emerald-700">FREE (Rs. 0)</span>
               </div>
 
-              <div className="flex items-center justify-between pt-1 border-t border-[#EAE5D9]/70">
+              <div className="flex items-center justify-between pt-1 border-t border-[#E4D7BA]/70">
                 <span className="text-xs uppercase font-bold tracking-wider text-[#777777]">
                   Order Total
                 </span>
@@ -173,7 +173,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   onClose();
                   onProceedToCheckout();
                 }}
-                className="w-full bg-[#111111] text-[#BFB27E] hover:bg-[#BFB27E] hover:text-[#111111] py-3.5 px-6 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                className="w-full bg-gradient-to-r from-[#E6CA7A] via-[#C59B41] to-[#9E7622] text-[#111111] hover:from-[#161310] hover:via-[#272017] hover:to-[#111111] hover:text-[#E5C97B] border border-[#9E7622] hover:border-[#C59B41] py-3.5 px-6 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 Proceed to Checkout <ArrowRight className="w-4 h-4" />
               </button>

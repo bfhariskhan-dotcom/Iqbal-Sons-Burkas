@@ -83,6 +83,15 @@ export const OrderModal: React.FC<OrderModalProps> = ({
   const discountAmount = isAdvancePayment ? 100 : 0;
   const finalPayable = Math.max(0, rawSubtotal - discountAmount);
 
+  // Reset confirmation state when modal closes so subsequent orders start fresh
+  useEffect(() => {
+    if (!isOpen) {
+      setConfirmedOrder(null);
+      setErrorMessage(null);
+      setIsSubmitting(false);
+    }
+  }, [isOpen]);
+
   // Meta Pixel InitiateCheckout trigger (always called unconditionally before early return)
   useEffect(() => {
     if (isOpen && itemsList.length > 0) {
@@ -259,12 +268,12 @@ export const OrderModal: React.FC<OrderModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#111111]/80 flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white border border-[#EAE5D9] rounded-2xl md:rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-4 sm:my-8 max-h-[92vh] flex flex-col">
+      <div className="bg-white border border-[#E4D7BA] rounded-2xl md:rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-4 sm:my-8 max-h-[92vh] flex flex-col">
         
         {/* Sticky Luxury Modal Header */}
-        <div className="sticky top-0 z-30 bg-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b border-[#EAE5D9]">
+        <div className="sticky top-0 z-30 bg-gradient-to-r from-[#FFFFFF] via-[#FCF9F2] to-[#FFFFFF] px-4 sm:px-5 py-3.5 flex items-center justify-between border-b border-[#E4D7BA]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#BFB27E]" />
+            <ShieldCheck className="w-4 h-4 text-[#9B7421]" />
             <div>
               <h2 className="font-serif text-base sm:text-lg font-bold text-[#111111] uppercase tracking-wider">
                 {confirmedOrder ? 'Order Confirmed' : 'Checkout & Delivery'}
@@ -278,7 +287,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close Checkout Form"
-            className="w-8 h-8 rounded-full bg-[#FAFAFA] border border-[#EAE5D9] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-all cursor-pointer shadow-2xs"
+            className="w-8 h-8 rounded-full bg-[#FAFAFA] border border-[#E4D7BA] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-all cursor-pointer shadow-2xs"
           >
             <X className="w-4 h-4" />
           </button>
@@ -293,7 +302,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C7E4B] bg-[#FAF8F2] px-3.5 py-1 rounded-full border border-[#EAE5D9]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C681B] bg-[#FAF8F2] px-3.5 py-1 rounded-full border border-[#E4D7BA]">
                 Confirmed &amp; Stored in Database
               </span>
 
@@ -306,10 +315,10 @@ export const OrderModal: React.FC<OrderModalProps> = ({
               </p>
 
               {/* Order Summary Card */}
-              <div className="bg-[#FAFAFA] border border-[#EAE5D9] rounded-2xl p-4 sm:p-5 text-left max-w-md mx-auto mb-5 text-xs space-y-2 shadow-2xs">
-                <div className="flex justify-between items-center border-b border-[#EAE5D9] pb-2 font-bold text-[#111111]">
+              <div className="bg-[#FAFAFA] border border-[#E4D7BA] rounded-2xl p-4 sm:p-5 text-left max-w-md mx-auto mb-5 text-xs space-y-2 shadow-2xs">
+                <div className="flex justify-between items-center border-b border-[#E4D7BA] pb-2 font-bold text-[#111111]">
                   <span>Order Reference:</span>
-                  <span className="font-mono text-sm text-[#8C7E4B] bg-white px-2 py-0.5 rounded border border-[#EAE5D9]">
+                  <span className="font-mono text-sm text-[#8C681B] bg-white px-2 py-0.5 rounded border border-[#E4D7BA]">
                     #{confirmedOrder.orderNumber}
                   </span>
                 </div>
@@ -348,13 +357,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                 </div>
 
                 {/* Ordered Items Preview */}
-                <div className="pt-2 border-t border-[#EAE5D9]">
+                <div className="pt-2 border-t border-[#E4D7BA]">
                   <span className="text-[10px] uppercase font-bold text-[#777777] block mb-1.5">
                     Items Snapshot ({confirmedOrder.items.length}):
                   </span>
                   <div className="space-y-1.5 max-h-36 overflow-y-auto">
                     {confirmedOrder.items.map((it, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-white p-1.5 rounded-lg border border-[#EAE5D9]">
+                      <div key={idx} className="flex items-center gap-2 bg-white p-1.5 rounded-lg border border-[#E4D7BA]">
                         {it.image && (
                           <img src={it.image} alt={it.name} className="w-8 h-10 object-cover rounded flex-none" />
                         )}
@@ -367,21 +376,21 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center pt-2.5 border-t border-[#EAE5D9] font-bold text-sm">
+                <div className="flex justify-between items-center pt-2.5 border-t border-[#E4D7BA] font-bold text-sm">
                   <span>Final Payable Amount:</span>
-                  <span className="font-serif text-lg text-[#8C7E4B]">Rs {confirmedOrder.totalAmount.toLocaleString()}</span>
+                  <span className="font-serif text-lg text-[#8C681B]">Rs {confirmedOrder.totalAmount.toLocaleString()}</span>
                 </div>
               </div>
 
               {/* Advance Payment Details Box if selected */}
               {isAdvancePayment && (
-                <div className="bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-2xl p-4 text-left max-w-md mx-auto mb-5 text-xs">
-                  <div className="flex items-center gap-2 mb-2 text-[#8C7E4B] font-bold uppercase tracking-wider text-[11px]">
+                <div className="bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-2xl p-4 text-left max-w-md mx-auto mb-5 text-xs">
+                  <div className="flex items-center gap-2 mb-2 text-[#8C681B] font-bold uppercase tracking-wider text-[11px]">
                     <ShieldCheck className="w-4 h-4" /> Advance Payment Instructions
                   </div>
 
                   {confirmedOrder.paymentMethod === 'JazzCash' && (
-                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#E4D7BA]">
                       <div className="flex justify-between items-center">
                         <span className="text-[#777777]">Account Title:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.jazzcash.accountTitle}</b>
@@ -393,21 +402,21 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.jazzcash.accountNumber, 'jc')}
-                            className="text-[#8C7E4B] hover:text-[#111111] p-1 cursor-pointer"
+                            className="text-[#8C681B] hover:text-[#111111] p-1 cursor-pointer"
                             title="Copy number"
                           >
                             {copiedKey === 'jc' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </div>
-                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#EAE5D9]">
+                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#E4D7BA]">
                         {PAYMENT_ACCOUNTS.jazzcash.instructions}
                       </p>
                     </div>
                   )}
 
                   {confirmedOrder.paymentMethod === 'Easypaisa' && (
-                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#E4D7BA]">
                       <div className="flex justify-between items-center">
                         <span className="text-[#777777]">Account Title:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.easypaisa.accountTitle}</b>
@@ -419,21 +428,21 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.easypaisa.accountNumber, 'ep')}
-                            className="text-[#8C7E4B] hover:text-[#111111] p-1 cursor-pointer"
+                            className="text-[#8C681B] hover:text-[#111111] p-1 cursor-pointer"
                             title="Copy number"
                           >
                             {copiedKey === 'ep' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </div>
-                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#EAE5D9]">
+                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#E4D7BA]">
                         {PAYMENT_ACCOUNTS.easypaisa.instructions}
                       </p>
                     </div>
                   )}
 
                   {confirmedOrder.paymentMethod === 'Bank Transfer' && (
-                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-3 rounded-xl border border-[#E4D7BA]">
                       <div className="flex justify-between items-center">
                         <span className="text-[#777777]">Bank:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.bank.bankName}</b>
@@ -449,14 +458,14 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.bank.accountNumber, 'bkn')}
-                            className="text-[#8C7E4B] hover:text-[#111111] p-1 cursor-pointer"
+                            className="text-[#8C681B] hover:text-[#111111] p-1 cursor-pointer"
                             title="Copy Account Number"
                           >
                             {copiedKey === 'bkn' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </div>
-                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#EAE5D9]">
+                      <p className="text-[10px] text-[#777777] mt-1 pt-1 border-t border-[#E4D7BA]">
                         {PAYMENT_ACCOUNTS.bank.instructions}
                       </p>
                     </div>
@@ -466,9 +475,9 @@ export const OrderModal: React.FC<OrderModalProps> = ({
 
               {/* COD Instruction Box if COD was selected */}
               {confirmedOrder.paymentMethod === 'COD' && (
-                <div className="bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-2xl p-4 text-left max-w-md mx-auto mb-5 text-xs">
+                <div className="bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-2xl p-4 text-left max-w-md mx-auto mb-5 text-xs">
                   <div className="flex items-center gap-2 mb-1.5 text-[#111111] font-bold uppercase tracking-wider text-[11px]">
-                    <Banknote className="w-4 h-4 text-[#8C7E4B]" /> Cash on Delivery Instructions
+                    <Banknote className="w-4 h-4 text-[#8C681B]" /> Cash on Delivery Instructions
                   </div>
                   <p className="text-[11px] text-[#555555] leading-relaxed">
                     <b>"Pay Cash When Your Order Is Delivered."</b> Please keep exact cash of <b>Rs. {confirmedOrder.totalAmount.toLocaleString()}</b> ready for the courier rider upon parcel delivery. Delivery is 100% Free throughout Pakistan.
@@ -482,7 +491,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                   href={`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`Assalam o Alaikum! I have placed order #${confirmedOrder.orderNumber} for Rs ${confirmedOrder.totalAmount.toLocaleString()} on your website. Please confirm dispatch.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#111111] hover:bg-[#25D366] text-[#BFB27E] hover:text-white py-3.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+                  className="w-full bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] hover:from-[#25D366] hover:to-[#1CA851] text-[#E5C97B] hover:text-white border border-[#C59B41]/40 hover:border-[#25D366] py-3.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
                 >
                   <WhatsAppIcon className="w-4 h-4" /> Track &amp; Confirm on WhatsApp
                 </a>
@@ -490,7 +499,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full bg-[#FAFAFA] border border-[#EAE5D9] text-[#777777] hover:text-[#111111] py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="w-full bg-[#FAFAFA] border border-[#E4D7BA] text-[#777777] hover:text-[#111111] py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Continue Shopping
                 </button>
@@ -500,23 +509,23 @@ export const OrderModal: React.FC<OrderModalProps> = ({
             /* ORDER ENTRY FORM */
             <div>
               {/* Selected Items Breakdown with Exact Image Proof */}
-              <div className="p-3.5 sm:p-4 bg-[#F8F6F0] border-b border-[#EAE5D9]">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8C7E4B] mb-2 flex items-center justify-between">
+              <div className="p-3.5 sm:p-4 bg-gradient-to-b from-[#FAF7EE] to-[#F3EBD8] border-b border-[#E4D7BA]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8C681B] mb-2 flex items-center justify-between">
                   <span>Selected Design &amp; Prints ({itemsList.length} item{itemsList.length > 1 ? 's' : ''})</span>
                   <span className="text-[#555555]">Exact photos confirmed</span>
                 </div>
 
                 <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                   {itemsList.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-3 bg-white p-2 rounded-xl border border-[#EAE5D9] shadow-2xs">
+                    <div key={idx} className="flex items-center gap-3 bg-white p-2 rounded-xl border border-[#E4D7BA] shadow-2xs">
                       {item.image ? (
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-12 h-14 rounded-lg object-cover border border-[#EAE5D9] flex-none bg-[#FAFAFA]"
+                          className="w-12 h-14 rounded-lg object-cover border border-[#E4D7BA] flex-none bg-[#FAFAFA]"
                         />
                       ) : (
-                        <div className="w-12 h-14 rounded-lg bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center text-[9px] text-[#999999] flex-none">
+                        <div className="w-12 h-14 rounded-lg bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center text-[9px] text-[#999999] flex-none">
                           No Pic
                         </div>
                       )}
@@ -528,7 +537,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           Qty: {item.qty} × Rs {item.price.toLocaleString()}
                         </div>
                       </div>
-                      <div className="text-xs font-bold text-[#BFB27E] flex-none">
+                      <div className="text-xs font-bold text-[#C59B41] flex-none">
                         Rs {(item.price * item.qty).toLocaleString()}
                       </div>
                     </div>
@@ -536,7 +545,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                 </div>
 
                 {/* Subtotal, Discount & Total Calculation */}
-                <div className="space-y-1.5 pt-2.5 mt-2 border-t border-[#EAE5D9] text-xs">
+                <div className="space-y-1.5 pt-2.5 mt-2 border-t border-[#E4D7BA] text-xs">
                   {/* Free Delivery Banner Callout */}
                   <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[11px] text-emerald-900 font-semibold">
                     <span className="flex items-center gap-1.5">
@@ -562,9 +571,9 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       <span>- Rs {discountAmount.toLocaleString()}</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] pt-1.5 border-t border-[#EAE5D9]/70">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#111111] pt-1.5 border-t border-[#E4D7BA]/70">
                     <span className="uppercase tracking-wider">Final Payable Amount:</span>
-                    <span className="font-serif text-base text-[#8C7E4B]">Rs {finalPayable.toLocaleString()}</span>
+                    <span className="font-serif text-base text-[#8C681B]">Rs {finalPayable.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
@@ -584,14 +593,14 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     Your Full Name *
                   </label>
                   <div className="relative">
-                    <User className="w-3.5 h-3.5 text-[#BFB27E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <User className="w-3.5 h-3.5 text-[#C59B41] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="e.g. Fatima Tariq"
-                      className="w-full bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#BFB27E] focus:bg-white transition-all"
+                      className="w-full bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#C59B41] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -602,14 +611,14 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     WhatsApp / Active Phone Number *
                   </label>
                   <div className="relative">
-                    <Phone className="w-3.5 h-3.5 text-[#BFB27E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Phone className="w-3.5 h-3.5 text-[#C59B41] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="tel"
                       required
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="e.g. 0332 1234567"
-                      className="w-full bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#BFB27E] focus:bg-white transition-all"
+                      className="w-full bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#C59B41] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -620,23 +629,55 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     City / Destination * (Free Delivery Nationwide)
                   </label>
                   <div className="relative">
-                    <Building className="w-3.5 h-3.5 text-[#BFB27E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Building className="w-3.5 h-3.5 text-[#C59B41] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       required
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
                       placeholder="e.g. Karachi / Lahore / Islamabad / Rawalpindi / Faisalabad"
-                      className="w-full bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#BFB27E] focus:bg-white transition-all"
+                      className="w-full bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#C59B41] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
-                {/* Four Payment Methods Selection */}
+                {/* Delivery Address (Right Below City) */}
+                <div>
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#111111] block mb-1">
+                    Complete House / Delivery Address *
+                  </label>
+                  <div className="relative">
+                    <MapPin className="w-3.5 h-3.5 text-[#C59B41] absolute left-3.5 top-3 pointer-events-none" />
+                    <textarea
+                      required
+                      rows={2}
+                      value={form.address}
+                      onChange={(e) => setForm({ ...form, address: e.target.value })}
+                      placeholder="House / Flat #, Street, Sector / Area, Landmark..."
+                      className="w-full bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#C59B41] focus:bg-white transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Special Instructions (Right Below Address) */}
+                <div>
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#777777] block mb-1">
+                    Special Instructions / Size Notes (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.instructions}
+                    onChange={(e) => setForm({ ...form, instructions: e.target.value })}
+                    placeholder="e.g. Length 54, call before arrival / bell not working"
+                    className="w-full bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl px-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#C59B41] focus:bg-white transition-all"
+                  />
+                </div>
+
+                {/* Four Payment Methods Selection (After Address & Special Instructions) */}
                 <div>
                   <label className="text-[10px] font-bold uppercase tracking-wider text-[#111111] block mb-1.5 flex items-center justify-between">
                     <span>Select Payment Method *</span>
-                    <span className="text-[9px] text-[#8C7E4B] font-semibold">Advance = Rs. 100 OFF</span>
+                    <span className="text-[9px] text-[#8C681B] font-semibold">Advance = Rs. 100 OFF</span>
                   </label>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -646,13 +687,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       onClick={() => setForm({ ...form, paymentMethod: 'COD' })}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         form.paymentMethod === 'COD'
-                          ? 'border-[#111111] bg-[#111111] text-white shadow-xs'
-                          : 'border-[#EAE5D9] bg-[#FAFAFA] text-[#111111] hover:border-[#BFB27E]'
+                          ? 'border-[#C59B41]/60 bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] text-white shadow-xs'
+                          : 'border-[#E4D7BA] bg-[#FAFAFA] text-[#111111] hover:border-[#C59B41]'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-1">
                         <span className="text-[11px] font-bold">Cash on Delivery</span>
-                        <Banknote className={`w-3.5 h-3.5 ${form.paymentMethod === 'COD' ? 'text-[#BFB27E]' : 'text-[#777777]'}`} />
+                        <Banknote className={`w-3.5 h-3.5 ${form.paymentMethod === 'COD' ? 'text-[#E5C97B]' : 'text-[#777777]'}`} />
                       </div>
                       <span className={`text-[9px] ${form.paymentMethod === 'COD' ? 'text-gray-300' : 'text-[#777777]'}`}>
                         Pay when delivered
@@ -665,8 +706,8 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       onClick={() => setForm({ ...form, paymentMethod: 'JazzCash' })}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         form.paymentMethod === 'JazzCash'
-                          ? 'border-[#8C7E4B] bg-[#FAF8F2] text-[#111111] ring-1 ring-[#8C7E4B] shadow-xs'
-                          : 'border-[#EAE5D9] bg-[#FAFAFA] text-[#111111] hover:border-[#BFB27E]'
+                          ? 'border-[#8C681B] bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] text-[#111111] ring-1 ring-[#8C681B] shadow-xs'
+                          : 'border-[#E4D7BA] bg-[#FAFAFA] text-[#111111] hover:border-[#C59B41]'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-1">
@@ -686,8 +727,8 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       onClick={() => setForm({ ...form, paymentMethod: 'Easypaisa' })}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         form.paymentMethod === 'Easypaisa'
-                          ? 'border-[#8C7E4B] bg-[#FAF8F2] text-[#111111] ring-1 ring-[#8C7E4B] shadow-xs'
-                          : 'border-[#EAE5D9] bg-[#FAFAFA] text-[#111111] hover:border-[#BFB27E]'
+                          ? 'border-[#8C681B] bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] text-[#111111] ring-1 ring-[#8C681B] shadow-xs'
+                          : 'border-[#E4D7BA] bg-[#FAFAFA] text-[#111111] hover:border-[#C59B41]'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-1">
@@ -707,8 +748,8 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       onClick={() => setForm({ ...form, paymentMethod: 'Bank Transfer' })}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         form.paymentMethod === 'Bank Transfer'
-                          ? 'border-[#8C7E4B] bg-[#FAF8F2] text-[#111111] ring-1 ring-[#8C7E4B] shadow-xs'
-                          : 'border-[#EAE5D9] bg-[#FAFAFA] text-[#111111] hover:border-[#BFB27E]'
+                          ? 'border-[#8C681B] bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] text-[#111111] ring-1 ring-[#8C681B] shadow-xs'
+                          : 'border-[#E4D7BA] bg-[#FAFAFA] text-[#111111] hover:border-[#C59B41]'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-1">
@@ -727,9 +768,9 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                 {/* DYNAMIC PAYMENT METHOD DETAILS DISPLAY */}
                 {/* 1. JAZZCASH SELECTED: Show ONLY JazzCash */}
                 {form.paymentMethod === 'JazzCash' && (
-                  <div className="p-3 bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-xl text-xs space-y-2">
-                    <div className="flex items-center justify-between border-b border-[#EAE5D9] pb-1.5">
-                      <span className="font-bold text-[#8C7E4B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-3 bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-xl text-xs space-y-2">
+                    <div className="flex items-center justify-between border-b border-[#E4D7BA] pb-1.5">
+                      <span className="font-bold text-[#8C681B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                         <CreditCard className="w-3.5 h-3.5" /> JazzCash Account Details
                       </span>
                       <span className="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
@@ -737,7 +778,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#E4D7BA]">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-[#777777]">Account Name:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.jazzcash.accountTitle}</b>
@@ -749,13 +790,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.jazzcash.accountNumber, 'form-jc')}
-                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#EAE5D9] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
+                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#E4D7BA] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
                             title="Copy Account Number"
                           >
                             {copiedKey === 'form-jc' ? (
                               <><Check className="w-3 h-3 text-emerald-600" /> Copied!</>
                             ) : (
-                              <><Copy className="w-3 h-3 text-[#8C7E4B]" /> Copy Number</>
+                              <><Copy className="w-3 h-3 text-[#8C681B]" /> Copy Number</>
                             )}
                           </button>
                         </div>
@@ -763,16 +804,16 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     </div>
 
                     <p className="text-[10px] text-[#555555] leading-relaxed">
-                      💡 <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to JazzCash account <b>{PAYMENT_ACCOUNTS.jazzcash.accountNumber}</b> ({PAYMENT_ACCOUNTS.jazzcash.accountTitle}). Share screenshot or transaction ID on WhatsApp upon order submission.
+                      <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to JazzCash account <b>{PAYMENT_ACCOUNTS.jazzcash.accountNumber}</b> ({PAYMENT_ACCOUNTS.jazzcash.accountTitle}). Share screenshot or transaction ID on WhatsApp upon order submission.
                     </p>
                   </div>
                 )}
 
                 {/* 2. EASYPAISA SELECTED: Show ONLY Easypaisa */}
                 {form.paymentMethod === 'Easypaisa' && (
-                  <div className="p-3 bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-xl text-xs space-y-2">
-                    <div className="flex items-center justify-between border-b border-[#EAE5D9] pb-1.5">
-                      <span className="font-bold text-[#8C7E4B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-3 bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-xl text-xs space-y-2">
+                    <div className="flex items-center justify-between border-b border-[#E4D7BA] pb-1.5">
+                      <span className="font-bold text-[#8C681B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                         <CreditCard className="w-3.5 h-3.5" /> Easypaisa Account Details
                       </span>
                       <span className="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
@@ -780,7 +821,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#E4D7BA]">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-[#777777]">Account Name:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.easypaisa.accountTitle}</b>
@@ -792,13 +833,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.easypaisa.accountNumber, 'form-ep')}
-                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#EAE5D9] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
+                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#E4D7BA] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
                             title="Copy Account Number"
                           >
                             {copiedKey === 'form-ep' ? (
                               <><Check className="w-3 h-3 text-emerald-600" /> Copied!</>
                             ) : (
-                              <><Copy className="w-3 h-3 text-[#8C7E4B]" /> Copy Number</>
+                              <><Copy className="w-3 h-3 text-[#8C681B]" /> Copy Number</>
                             )}
                           </button>
                         </div>
@@ -806,16 +847,16 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     </div>
 
                     <p className="text-[10px] text-[#555555] leading-relaxed">
-                      💡 <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to Easypaisa account <b>{PAYMENT_ACCOUNTS.easypaisa.accountNumber}</b> ({PAYMENT_ACCOUNTS.easypaisa.accountTitle}). Share transaction receipt with us on WhatsApp.
+                      <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to Easypaisa account <b>{PAYMENT_ACCOUNTS.easypaisa.accountNumber}</b> ({PAYMENT_ACCOUNTS.easypaisa.accountTitle}). Share transaction receipt with us on WhatsApp.
                     </p>
                   </div>
                 )}
 
                 {/* 3. BANK TRANSFER SELECTED: Show ONLY Askari Bank */}
                 {form.paymentMethod === 'Bank Transfer' && (
-                  <div className="p-3 bg-[#FAF8F2] border border-[#BFB27E]/60 rounded-xl text-xs space-y-2">
-                    <div className="flex items-center justify-between border-b border-[#EAE5D9] pb-1.5">
-                      <span className="font-bold text-[#8C7E4B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-3 bg-gradient-to-br from-[#FFFDF8] to-[#F5ECDA] border border-[#C59B41]/60 rounded-xl text-xs space-y-2">
+                    <div className="flex items-center justify-between border-b border-[#E4D7BA] pb-1.5">
+                      <span className="font-bold text-[#8C681B] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                         <Building className="w-3.5 h-3.5" /> Askari Bank Transfer Details
                       </span>
                       <span className="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
@@ -823,7 +864,7 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#EAE5D9]">
+                    <div className="space-y-1.5 bg-white p-2.5 rounded-lg border border-[#E4D7BA]">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-[#777777]">Bank Name:</span>
                         <b className="text-[#111111]">{PAYMENT_ACCOUNTS.bank.bankName}</b>
@@ -839,13 +880,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                           <button
                             type="button"
                             onClick={() => copyToClipboard(PAYMENT_ACCOUNTS.bank.accountNumber, 'form-bank')}
-                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#EAE5D9] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
+                            className="bg-[#FAFAFA] hover:bg-[#111111] hover:text-white border border-[#E4D7BA] text-[#111111] px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
                             title="Copy Account Number"
                           >
                             {copiedKey === 'form-bank' ? (
                               <><Check className="w-3 h-3 text-emerald-600" /> Copied!</>
                             ) : (
-                              <><Copy className="w-3 h-3 text-[#8C7E4B]" /> Copy Number</>
+                              <><Copy className="w-3 h-3 text-[#8C681B]" /> Copy Number</>
                             )}
                           </button>
                         </div>
@@ -853,16 +894,16 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     </div>
 
                     <p className="text-[10px] text-[#555555] leading-relaxed">
-                      💡 <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to Askari Bank Account # <b>{PAYMENT_ACCOUNTS.bank.accountNumber}</b> (Title: {PAYMENT_ACCOUNTS.bank.accountTitle}). Please WhatsApp your transfer receipt after submitting the order.
+                      <b>Instruction:</b> Please transfer Rs. {finalPayable.toLocaleString()} to Askari Bank Account # <b>{PAYMENT_ACCOUNTS.bank.accountNumber}</b> (Title: {PAYMENT_ACCOUNTS.bank.accountTitle}). Please WhatsApp your transfer receipt after submitting the order.
                     </p>
                   </div>
                 )}
 
                 {/* 4. COD SELECTED: Hide all bank details, show COD instructions */}
                 {form.paymentMethod === 'COD' && (
-                  <div className="p-3 bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl text-xs space-y-1">
+                  <div className="p-3 bg-[#FAFAFA] border border-[#E4D7BA] rounded-xl text-xs space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-[#111111]">
-                      <Banknote className="w-4 h-4 text-[#8C7E4B]" />
+                      <Banknote className="w-4 h-4 text-[#8C681B]" />
                       <span>Cash on Delivery (COD)</span>
                     </div>
                     <p className="text-[11px] text-[#555555] leading-relaxed">
@@ -871,45 +912,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                   </div>
                 )}
 
-                {/* Delivery Address */}
-                <div>
-                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#111111] block mb-1">
-                    Complete House / Delivery Address *
-                  </label>
-                  <div className="relative">
-                    <MapPin className="w-3.5 h-3.5 text-[#BFB27E] absolute left-3.5 top-3 pointer-events-none" />
-                    <textarea
-                      required
-                      rows={2}
-                      value={form.address}
-                      onChange={(e) => setForm({ ...form, address: e.target.value })}
-                      placeholder="House / Flat #, Street, Sector / Area, Landmark..."
-                      className="w-full bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#BFB27E] focus:bg-white transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* Special Instructions */}
-                <div>
-                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#777777] block mb-1">
-                    Special Customization / Delivery Notes (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.instructions}
-                    onChange={(e) => setForm({ ...form, instructions: e.target.value })}
-                    placeholder="e.g. Call before arrival / bell not working"
-                    className="w-full bg-[#FAFAFA] border border-[#EAE5D9] rounded-xl px-3 py-2 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#BFB27E]"
-                  />
-                </div>
-
                 {/* TWO CLEAR ORDER ACTIONS: WHATSAPP OR DIRECT WEBSITE */}
                 <div className="pt-2 space-y-2.5">
                   <button
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleWhatsAppOrder}
-                    className="w-full bg-[#111111] text-[#BFB27E] hover:bg-[#25D366] hover:text-white hover:border-[#25D366] border border-[#111111] py-3.5 px-4 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] text-[#E5C97B] hover:from-[#25D366] hover:to-[#1CA851] hover:text-white hover:border-[#25D366] border border-[#C59B41]/40 py-3.5 px-4 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -924,13 +933,13 @@ export const OrderModal: React.FC<OrderModalProps> = ({
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleWebsiteOrder}
-                    className="w-full bg-white text-[#111111] hover:bg-[#FAF8F2] border border-[#111111] py-3 px-4 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full bg-gradient-to-r from-[#E6CA7A] via-[#C59B41] to-[#9E7622] text-[#111111] hover:from-[#161310] hover:to-[#272017] hover:text-[#E5C97B] border border-[#9E7622] hover:border-[#C59B41] py-3 px-4 rounded-full text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-sm"
                   >
                     {isSubmitting ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#BFB27E]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#8C681B]" />
                     ) : (
                       <>
-                        <FileCheck2 className="w-4 h-4 text-[#BFB27E]" /> Place Order on Website
+                        <FileCheck2 className="w-4 h-4" /> Place Order on Website
                       </>
                     )}
                   </button>

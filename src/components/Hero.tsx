@@ -120,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     <section aria-label="Iqbal Sons Burkas Featured Collections" className="w-full">
       {/* 3-Slide Responsive Hero Banner Carousel */}
       <div
-        className="relative w-full overflow-hidden bg-[#141210] border-b border-[#EAE5D9] select-none"
+        className="relative w-full overflow-hidden bg-[#141210] border-b border-[#E4D7BA] select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
@@ -169,7 +169,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 {/* Editorial Banner Content */}
                 <div className="absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 flex flex-col justify-end md:justify-center pb-16 md:pb-0">
                   <div className="max-w-lg text-left">
-                    <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.22em] text-[#E6D9A8] block mb-2">
+                    <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.22em] text-[#EBD083] block mb-2">
                       {slide.kicker}
                     </span>
 
@@ -185,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                       <button
                         type="button"
                         onClick={() => onNavigate('shop')}
-                        className="inline-flex items-center gap-2 bg-[#BFB27E] hover:bg-[#D4C896] text-[#111111] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-colors duration-200 cursor-pointer shadow-md whitespace-nowrap"
+                        className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E6CA7A] via-[#C59B41] to-[#A67D24] hover:from-[#F0D68A] hover:to-[#B88D30] text-[#111111] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-200 cursor-pointer shadow-lg whitespace-nowrap"
                       >
                         <span>{slide.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -216,7 +216,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               aria-label={`Go to banner slide ${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                 idx === activeSlide
-                  ? 'w-7 bg-[#BFB27E]'
+                  ? 'w-7 bg-gradient-to-r from-[#E6CA7A] to-[#C59B41]'
                   : 'w-2 bg-white/45 hover:bg-white/80'
               }`}
             />
@@ -229,7 +229,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             type="button"
             onClick={goToPrev}
             aria-label="Previous banner slide"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#111111]/75 hover:bg-[#BFB27E] text-white hover:text-[#111111] border border-white/25 flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-md"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#111111]/75 hover:bg-[#C59B41] text-white hover:text-[#111111] border border-white/25 flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-md"
           >
             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -238,7 +238,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             type="button"
             onClick={goToNext}
             aria-label="Next banner slide"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#111111]/75 hover:bg-[#BFB27E] text-white hover:text-[#111111] border border-white/25 flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-md"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#111111]/75 hover:bg-[#C59B41] text-white hover:text-[#111111] border border-white/25 flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-md"
           >
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -246,28 +246,28 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       </div>
 
       {/* Feature Highlights Banner */}
-      <div className="bg-[#FAFAFA] border-b border-[#EAE5D9] py-4 px-3 md:px-4">
+      <div className="bg-gradient-to-b from-[#FAF6EC] to-[#FAFAFA] border-b border-[#E4D7BA] py-4 px-3 md:px-4">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3">
-          <div className="bg-white border border-[#EAE5D9] p-3 rounded-xl text-center flex flex-col items-center justify-center">
-            <Truck className="w-4 h-4 text-[#BFB27E] mb-1.5" />
+          <div className="bg-white border border-[#E4D7BA] p-3 rounded-xl text-center flex flex-col items-center justify-center">
+            <Truck className="w-4 h-4 text-[#C59B41] mb-1.5" />
             <b className="text-[10px] text-[#111111] uppercase tracking-wider block">100% Free Delivery</b>
             <span className="text-[9px] text-[#777777]">All Over Pakistan • Rs. 0 Shipping</span>
           </div>
 
-          <div className="bg-white border border-[#EAE5D9] p-3 rounded-xl text-center flex flex-col items-center justify-center">
-            <Award className="w-4 h-4 text-[#BFB27E] mb-1.5" />
+          <div className="bg-white border border-[#E4D7BA] p-3 rounded-xl text-center flex flex-col items-center justify-center">
+            <Award className="w-4 h-4 text-[#C59B41] mb-1.5" />
             <b className="text-[10px] text-[#111111] uppercase tracking-wider block">100% Premium Fabrics</b>
             <span className="text-[9px] text-[#777777]">Original Korean Nida &amp; Saudi Crepe</span>
           </div>
 
-          <div className="bg-white border border-[#EAE5D9] p-3 rounded-xl text-center flex flex-col items-center justify-center">
-            <Shield className="w-4 h-4 text-[#BFB27E] mb-1.5" />
+          <div className="bg-white border border-[#E4D7BA] p-3 rounded-xl text-center flex flex-col items-center justify-center">
+            <Shield className="w-4 h-4 text-[#C59B41] mb-1.5" />
             <b className="text-[10px] text-[#111111] uppercase tracking-wider block">Boutique Quality Stitch</b>
             <span className="text-[9px] text-[#777777]">Neat stone work &amp; custom fits</span>
           </div>
 
-          <div className="bg-white border border-[#EAE5D9] p-3 rounded-xl text-center flex flex-col items-center justify-center">
-            <RefreshCw className="w-4 h-4 text-[#BFB27E] mb-1.5" />
+          <div className="bg-white border border-[#E4D7BA] p-3 rounded-xl text-center flex flex-col items-center justify-center">
+            <RefreshCw className="w-4 h-4 text-[#C59B41] mb-1.5" />
             <b className="text-[10px] text-[#111111] uppercase tracking-wider block">Easy Size Exchange</b>
             <span className="text-[9px] text-[#777777]">Hassle-free size replacement</span>
           </div>
@@ -282,20 +282,20 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         >
           <button
             onClick={() => onNavigate('shop')}
-            className="flex-none w-[108px] sm:w-auto bg-white border border-[#EAE5D9] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#BFB27E] transition-colors cursor-pointer"
+            className="flex-none w-[108px] sm:w-auto bg-white border border-[#E4D7BA] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#C59B41] transition-colors cursor-pointer"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center">
-              <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#BFB27E]" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center">
+              <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#C59B41]" />
             </div>
             <span className="text-[10px] font-semibold text-[#111111] uppercase tracking-wider whitespace-nowrap">Shop Now</span>
           </button>
 
           <button
             onClick={() => onNavigate('reviews')}
-            className="flex-none w-[108px] sm:w-auto bg-white border border-[#EAE5D9] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#BFB27E] transition-colors cursor-pointer"
+            className="flex-none w-[108px] sm:w-auto bg-white border border-[#E4D7BA] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#C59B41] transition-colors cursor-pointer"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center">
-              <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#BFB27E]" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center">
+              <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#C59B41]" />
             </div>
             <span className="text-[10px] font-semibold text-[#111111] uppercase tracking-wider whitespace-nowrap">Reviews</span>
           </button>
@@ -304,10 +304,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             href="https://www.instagram.com/iqbal_sons_burkas"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-none w-[108px] sm:w-auto bg-white border border-[#EAE5D9] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#BFB27E] transition-colors"
+            className="flex-none w-[108px] sm:w-auto bg-white border border-[#E4D7BA] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#C59B41] transition-colors"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center">
-              <InstagramIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#BFB27E]" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center">
+              <InstagramIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#C59B41]" />
             </div>
             <span className="text-[10px] font-semibold text-[#111111] uppercase tracking-wider whitespace-nowrap">Instagram</span>
           </a>
@@ -316,10 +316,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             href="https://www.facebook.com/iqbal.sons.burkas"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-none w-[108px] sm:w-auto bg-white border border-[#EAE5D9] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#BFB27E] transition-colors"
+            className="flex-none w-[108px] sm:w-auto bg-white border border-[#E4D7BA] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#C59B41] transition-colors"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center">
-              <FacebookIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#BFB27E]" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center">
+              <FacebookIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#C59B41]" />
             </div>
             <span className="text-[10px] font-semibold text-[#111111] uppercase tracking-wider whitespace-nowrap">Facebook</span>
           </a>
@@ -328,9 +328,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             href={`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent('Assalam o Alaikum! I would like to order or inquire about abayas.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-none w-[108px] sm:w-auto bg-white border border-[#EAE5D9] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#BFB27E] transition-colors"
+            className="flex-none w-[108px] sm:w-auto bg-white border border-[#E4D7BA] p-2.5 sm:p-3.5 rounded-2xl text-center flex flex-col items-center justify-center gap-1.5 hover:border-[#C59B41] transition-colors"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#EAE5D9] flex items-center justify-center">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF8F2] border border-[#E4D7BA] flex items-center justify-center">
               <WhatsAppIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#25D366]" />
             </div>
             <span className="text-[10px] font-semibold text-[#111111] uppercase tracking-wider whitespace-nowrap">WhatsApp</span>
@@ -346,7 +346,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             type="button"
             onClick={scrollQuickLinksRight}
             aria-label="Swipe right for Facebook and WhatsApp"
-            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#8C7E4B] hover:text-[#111111] cursor-pointer"
+            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#8C681B] hover:text-[#111111] cursor-pointer"
           >
             <span>Swipe for Facebook &amp; WhatsApp</span>
             <ArrowRight className="w-3.5 h-3.5" />

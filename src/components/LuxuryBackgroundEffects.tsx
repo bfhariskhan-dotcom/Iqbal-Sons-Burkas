@@ -12,7 +12,7 @@ export const LuxuryBackgroundEffects: React.FC = () => {
       aria-hidden="true"
       style={{
         background:
-          'radial-gradient(circle at 90% 8%, rgba(191, 178, 126, 0.07) 0%, transparent 42%), radial-gradient(circle at 10% 85%, rgba(191, 178, 126, 0.06) 0%, transparent 45%)'
+          'radial-gradient(circle at 90% 8%, rgba(197, 155, 65, 0.08) 0%, transparent 42%), radial-gradient(circle at 10% 85%, rgba(197, 155, 65, 0.07) 0%, transparent 45%)'
       }}
     />
   );

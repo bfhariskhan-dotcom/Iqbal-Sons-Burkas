@@ -99,7 +99,7 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
   return (
     <section aria-label="Abaya Collections and Catalogue" className="max-w-7xl mx-auto px-1.5 sm:px-4 py-4 sm:py-7">
       {/* Category Tabs & Controls */}
-      <div className="bg-white border border-[#EAE5D9] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 mb-4 sm:mb-7 shadow-2xs">
+      <div className="bg-gradient-to-r from-[#FFFFFF] via-[#FCF9F2] to-[#FFFFFF] border border-[#E4D7BA] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 mb-4 sm:mb-7 shadow-2xs">
         <div className="flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4">
           {/* Category Tabs (3 Main Tabs on Homepage, All Categories on Shop All) */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
@@ -107,10 +107,10 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-[11px] font-medium uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-[11px] font-medium uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-[#111111] text-[#BFB27E] shadow-xs font-semibold'
-                    : 'bg-[#FAFAFA] text-[#777777] border border-[#EAE5D9] hover:text-[#111111] hover:border-[#BFB27E]'
+                    ? 'bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] text-[#E5C97B] border border-[#C59B41]/40 shadow-xs font-semibold'
+                    : 'bg-[#FAFAFA] text-[#777777] border border-[#E4D7BA] hover:text-[#111111] hover:border-[#C59B41] hover:bg-[#FAF6EC]'
                 }`}
               >
                 {cat === 'All' ? 'All Collections' : cat}
@@ -124,8 +124,8 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
               Showing {displayedProducts.length} of {filteredProducts.length} Designs
             </span>
 
-            <div className="flex items-center gap-1.5 bg-[#FAFAFA] border border-[#EAE5D9] rounded-lg px-2.5 py-1.5 text-xs text-[#111111]">
-              <ArrowUpDown className="w-3 h-3 text-[#BFB27E]" />
+            <div className="flex items-center gap-1.5 bg-[#FAFAFA] border border-[#E4D7BA] rounded-lg px-2.5 py-1.5 text-xs text-[#111111]">
+              <ArrowUpDown className="w-3 h-3 text-[#C59B41]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
@@ -145,14 +145,14 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
       {isLoading && products.length === 0 ? (
         <div className="py-8">
           <div className="flex flex-col items-center justify-center mb-8">
-            <div className="w-8 h-8 border-2 border-[#BFB27E] border-t-transparent rounded-full animate-spin mb-2"></div>
-            <p className="text-xs uppercase tracking-widest text-[#8C7E4B] font-bold">
+            <div className="w-8 h-8 border-2 border-[#C59B41] border-t-transparent rounded-full animate-spin mb-2"></div>
+            <p className="text-xs uppercase tracking-widest text-[#8C681B] font-bold">
               Loading Iqbal Sons Live Abaya Collection...
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-[#EAE5D9] overflow-hidden p-3 animate-pulse shadow-2xs">
+              <div key={i} className="bg-white rounded-2xl border border-[#E4D7BA] overflow-hidden p-3 animate-pulse shadow-2xs">
                 <div className="aspect-[3/4] bg-[#F4F1EA] rounded-xl mb-3"></div>
                 <div className="h-4 bg-[#F4F1EA] rounded w-3/4 mb-2"></div>
                 <div className="h-3 bg-[#F4F1EA] rounded w-1/2"></div>
@@ -161,8 +161,8 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
           </div>
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="text-center py-20 bg-white border border-[#EAE5D9] rounded-2xl p-8">
-          <Search className="w-8 h-8 text-[#BFB27E] mx-auto mb-3" />
+        <div className="text-center py-20 bg-white border border-[#E4D7BA] rounded-2xl p-8">
+          <Search className="w-8 h-8 text-[#C59B41] mx-auto mb-3" />
           <h3 className="font-serif text-lg font-bold text-[#111111] uppercase tracking-wider">
             No Designs Matched Your Filter
           </h3>
@@ -171,7 +171,7 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
           </p>
           <button
             onClick={() => setActiveCategory('All')}
-            className="mt-4 px-6 py-2 bg-[#111111] text-[#BFB27E] text-xs uppercase tracking-widest rounded-full font-medium cursor-pointer"
+            className="mt-4 px-6 py-2 bg-gradient-to-r from-[#161310] via-[#272017] to-[#111111] text-[#E5C97B] border border-[#C59B41]/40 text-xs uppercase tracking-widest rounded-full font-medium cursor-pointer"
           >
             Reset Filters
           </button>
@@ -185,10 +185,10 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
                 itemScope
                 itemType="https://schema.org/Product"
                 onClick={() => onSelectProduct(product)}
-                className="bg-white rounded-xl sm:rounded-2xl border border-[#EAE5D9] overflow-hidden group cursor-pointer hover:shadow-md hover:border-[#BFB27E]/80 transition-colors flex flex-col justify-between"
+                className="bg-white rounded-xl sm:rounded-2xl border border-[#E4D7BA] overflow-hidden group cursor-pointer hover:shadow-md hover:border-[#C59B41]/80 transition-colors flex flex-col justify-between"
               >
-                {/* Card Image Wrapper - Larger full uncropped image on soft champagne gradient */}
-                <div className="relative aspect-[3/4] bg-gradient-to-b from-[#FAF7F0] via-[#F2EADF] to-[#E8DFCE] overflow-hidden border-b border-[#EAE5D9] flex items-center justify-center">
+                {/* Card Image Wrapper - Larger full uncropped image on soft champagne spotlight gradient */}
+                <div className="relative aspect-[3/4] bg-[radial-gradient(circle_at_50%_35%,#FFFDF8_0%,#F5EDE0_62%,#EADCC1_100%)] overflow-hidden border-b border-[#E4D7BA] flex items-center justify-center">
                   <img
                     itemProp="image"
                     src={product.thumbnail || product.images[0]}
@@ -204,7 +204,7 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
                     itemProp="offers"
                     itemScope
                     itemType="https://schema.org/Offer"
-                    className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-white/95 text-[#111111] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold border border-[#BFB27E]/50 shadow-2xs z-10 tabular-nums"
+                    className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-gradient-to-r from-[#FFFDF8] to-[#F7EEDB] text-[#111111] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold border border-[#C59B41]/55 shadow-2xs z-10 tabular-nums"
                   >
                     <meta itemProp="priceCurrency" content="PKR" />
                     <meta itemProp="price" content={String(product.price)} />
@@ -214,22 +214,22 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
 
                   {/* Quick overlay CTA on desktop */}
                   <div className="hidden md:flex absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center gap-2 z-10">
-                    <span className="bg-white text-[#111111] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5">
-                      <Eye className="w-3 h-3 text-[#BFB27E]" /> View Details
+                    <span className="bg-gradient-to-r from-[#FFFFFF] to-[#FBF5E6] text-[#111111] border border-[#E4D7BA] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5">
+                      <Eye className="w-3 h-3 text-[#8C681B]" /> View Details
                     </span>
                   </div>
                 </div>
 
                 {/* Card Content */}
-                <div className="p-2 sm:p-3.5 text-center flex-1 flex flex-col justify-between">
+                <div className="p-2 sm:p-3.5 text-center flex-1 flex flex-col justify-between bg-gradient-to-b from-white to-[#FCF9F3]">
                   <div>
-                    <span className="inline-block text-[9px] sm:text-[10px] font-semibold text-[#8C7E4B] uppercase tracking-wider mb-1">
+                    <span className="inline-block text-[9px] sm:text-[10px] font-semibold text-[#8C681B] uppercase tracking-wider mb-1">
                       {product.category}
                     </span>
 
                     <h3
                       itemProp="name"
-                      className="text-[12px] sm:text-[13px] font-bold text-[#111111] uppercase tracking-wide line-clamp-1 group-hover:text-[#9E915D] transition-colors"
+                      className="text-[12px] sm:text-[13px] font-bold text-[#111111] uppercase tracking-wide line-clamp-1 group-hover:text-[#9B7421] transition-colors"
                     >
                       {product.name}
                     </h3>
@@ -241,9 +241,9 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
                     )}
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-[#F0ECE1] flex items-center justify-between text-left">
+                  <div className="mt-2.5 pt-2 border-t border-[#EFE7D6] flex items-center justify-between text-left">
                     <div>
-                      <span className="text-[11px] font-bold text-[#BFB27E] block tabular-nums">
+                      <span className="text-[11px] font-bold text-[#9B7421] block tabular-nums">
                         Rs {product.price.toLocaleString()}
                       </span>
                       {product.oldPrice && (
@@ -264,7 +264,7 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
                         onAddToCart(product);
                       }}
                       aria-label={`Add ${product.name} to cart`}
-                      className="w-7 h-7 rounded-full bg-[#FAFAFA] border border-[#EAE5D9] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-[#BFB27E] hover:border-[#111111] transition-colors cursor-pointer"
+                      className="w-7 h-7 rounded-full bg-gradient-to-br from-[#FAF6EC] to-[#F2E6CD] border border-[#E4D7BA] flex items-center justify-center text-[#111111] hover:from-[#161310] hover:to-[#272017] hover:text-[#E5C97B] hover:border-[#C59B41] transition-all cursor-pointer"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                     </button>
@@ -280,7 +280,7 @@ export const ShopGrid: React.FC<ShopGridProps> = ({
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 8)}
-                className="inline-flex items-center gap-2 bg-[#111111] text-[#BFB27E] hover:bg-[#BFB27E] hover:text-[#111111] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#161310] via-[#2A2217] to-[#161310] text-[#E5C97B] border border-[#C59B41]/40 hover:from-[#E6CA7A] hover:via-[#C59B41] hover:to-[#9E7622] hover:text-[#111111] hover:border-[#C59B41] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm cursor-pointer"
               >
                 <span>Load More Abayas ({Math.min(8, remainingCount)} More)</span>
                 <ChevronDown className="w-4 h-4" />

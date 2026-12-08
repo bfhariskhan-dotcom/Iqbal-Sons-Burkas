@@ -52,7 +52,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
 
   return (
     <>
-      <header className="md:hidden bg-white border-b border-[#EAE5D9] px-3 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+      <header className="md:hidden bg-white border-b border-[#E4D7BA] px-3 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
         {/* Left: Back Button or Brand Logo */}
         <div className="flex items-center shrink-0">
           {showBack ? (
@@ -60,7 +60,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               type="button"
               onClick={onBack}
               aria-label="Go Back"
-              className="w-10 h-10 rounded-full bg-[#FAFAFA] border border-[#EAE5D9] flex items-center justify-center text-[#111111] hover:bg-[#BFB27E] hover:text-white transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#FAFAFA] border border-[#E4D7BA] flex items-center justify-center text-[#111111] hover:bg-[#C59B41] hover:text-white transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4.5 h-4.5" />
             </button>
@@ -69,13 +69,13 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               type="button"
               onClick={() => onNavigate && onNavigate('home')}
               aria-label="Iqbal Sons Burkas Home"
-              className="shrink-0 cursor-pointer"
+              className="shrink-0 cursor-pointer p-0.5 rounded-full bg-gradient-to-tr from-[#9E7622] via-[#E5C97B] to-[#C59B41]"
             >
               <img
                 src="https://i.ibb.co/SXc9Z0cD/Whats-App-Image-2026-02-18-at-3-42-18-PM.jpg"
                 alt="Iqbal Sons Burkas Logo"
                 title="Iqbal Sons Burkas"
-                className="w-10 h-10 rounded-full border-2 border-[#BFB27E] p-0.5 object-cover"
+                className="w-9 h-9 rounded-full object-cover bg-white"
               />
             </button>
           )}
@@ -105,7 +105,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             onClick={() => setMenuOpen(true)}
             aria-label="Open Navigation Menu"
             aria-expanded={menuOpen}
-            className="w-10 h-10 rounded-xl bg-[#FAFAFA] border border-[#EAE5D9] flex items-center justify-center text-[#111111] hover:border-[#BFB27E] hover:text-[#8C7E4B] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-xl bg-[#FAFAFA] border border-[#E4D7BA] flex items-center justify-center text-[#111111] hover:border-[#C59B41] hover:text-[#8C681B] transition-colors cursor-pointer"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -125,22 +125,22 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
           {/* Drawer Panel */}
           <aside
             aria-label="Mobile Menu"
-            className="relative w-[82%] max-w-xs bg-white h-full shadow-2xl border-l border-[#EAE5D9] flex flex-col justify-between z-10 overflow-y-auto"
+            className="relative w-[82%] max-w-xs bg-white h-full shadow-2xl border-l border-[#E4D7BA] flex flex-col justify-between z-10 overflow-y-auto"
           >
             <div>
               {/* Drawer Header */}
-              <div className="px-4 py-4 border-b border-[#EAE5D9] flex items-center justify-between bg-[#FAF8F2]">
+              <div className="px-4 py-4 border-b border-[#E4D7BA] flex items-center justify-between bg-[#FAF8F2]">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <img
                     src="https://i.ibb.co/SXc9Z0cD/Whats-App-Image-2026-02-18-at-3-42-18-PM.jpg"
                     alt="Iqbal Sons Burkas Logo"
-                    className="w-10 h-10 rounded-full border border-[#BFB27E] p-0.5 object-cover shrink-0"
+                    className="w-10 h-10 rounded-full border border-[#C59B41] p-0.5 object-cover shrink-0"
                   />
                   <div className="min-w-0">
                     <span className="font-serif text-base font-bold text-[#111111] uppercase tracking-wider block truncate">
                       Iqbal Sons Burkas
                     </span>
-                    <span className="text-[9px] text-[#8C7E4B] uppercase tracking-widest block">
+                    <span className="text-[9px] text-[#8C681B] uppercase tracking-widest block">
                       Burkas &amp; Abayas Atelier
                     </span>
                   </div>
@@ -150,7 +150,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close Menu"
-                  className="w-9 h-9 rounded-full bg-white border border-[#EAE5D9] flex items-center justify-center text-[#111111] cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full bg-white border border-[#E4D7BA] flex items-center justify-center text-[#111111] cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -163,12 +163,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   onClick={() => handleDrawerNav('home')}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                     currentTab === 'home'
-                      ? 'bg-[#111111] text-[#BFB27E]'
+                      ? 'bg-[#111111] text-[#C59B41]'
                       : 'text-[#111111] hover:bg-[#FAF8F2]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Home className="w-4 h-4 text-[#BFB27E]" />
+                    <Home className="w-4 h-4 text-[#C59B41]" />
                     Home
                   </span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -179,12 +179,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   onClick={() => handleDrawerNav('shop')}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                     currentTab === 'shop'
-                      ? 'bg-[#111111] text-[#BFB27E]'
+                      ? 'bg-[#111111] text-[#C59B41]'
                       : 'text-[#111111] hover:bg-[#FAF8F2]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Store className="w-4 h-4 text-[#BFB27E]" />
+                    <Store className="w-4 h-4 text-[#C59B41]" />
                     Shop All Abayas
                   </span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -195,12 +195,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   onClick={() => handleDrawerNav('guide')}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                     currentTab === 'guide'
-                      ? 'bg-[#111111] text-[#BFB27E]'
+                      ? 'bg-[#111111] text-[#C59B41]'
                       : 'text-[#111111] hover:bg-[#FAF8F2]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <BookOpen className="w-4 h-4 text-[#BFB27E]" />
+                    <BookOpen className="w-4 h-4 text-[#C59B41]" />
                     About &amp; Size Guide
                   </span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -211,12 +211,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   onClick={() => handleDrawerNav('reviews')}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                     currentTab === 'reviews'
-                      ? 'bg-[#111111] text-[#BFB27E]'
+                      ? 'bg-[#111111] text-[#C59B41]'
                       : 'text-[#111111] hover:bg-[#FAF8F2]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Heart className="w-4 h-4 text-[#BFB27E]" />
+                    <Heart className="w-4 h-4 text-[#C59B41]" />
                     Customer Reviews
                   </span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -227,12 +227,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                   onClick={() => handleDrawerNav('delivery-locations')}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                     currentTab === 'delivery-locations'
-                      ? 'bg-[#111111] text-[#BFB27E]'
+                      ? 'bg-[#111111] text-[#C59B41]'
                       : 'text-[#111111] hover:bg-[#FAF8F2]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <MapPin className="w-4 h-4 text-[#BFB27E]" />
+                    <MapPin className="w-4 h-4 text-[#C59B41]" />
                     Free Delivery Cities
                   </span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -248,10 +248,10 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
                     className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#FAF8F2] transition-colors cursor-pointer border-t border-[#F0ECE1] mt-2 pt-3.5"
                   >
                     <span className="flex items-center gap-3">
-                      <ShoppingBag className="w-4 h-4 text-[#BFB27E]" />
+                      <ShoppingBag className="w-4 h-4 text-[#C59B41]" />
                       Shopping Cart
                     </span>
-                    <span className="bg-[#BFB27E] text-[#111111] text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums">
+                    <span className="bg-[#C59B41] text-[#111111] text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums">
                       {cartCount}
                     </span>
                   </button>
@@ -259,9 +259,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
               </nav>
 
               {/* Original Photos Guarantee Note */}
-              <div className="mx-3 mt-2 p-3 rounded-xl bg-[#FAF8F2] border border-[#EAE5D9] text-[11px] text-[#555555]">
+              <div className="mx-3 mt-2 p-3 rounded-xl bg-[#FAF8F2] border border-[#E4D7BA] text-[11px] text-[#555555]">
                 <div className="flex items-center gap-1.5 font-bold text-[#111111] uppercase tracking-wider text-[10px] mb-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#8C7E4B]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#8C681B]" />
                   <span>100% Real Photoshoots</span>
                 </div>
                 <p className="leading-relaxed text-[10px]">
@@ -271,12 +271,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({
             </div>
 
             {/* Drawer Footer */}
-            <div className="p-4 border-t border-[#EAE5D9] bg-[#FAFAFA] space-y-2">
+            <div className="p-4 border-t border-[#E4D7BA] bg-gradient-to-b from-[#FFFFFF] to-[#F7F1E3] space-y-2">
               <a
                 href={`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent('Assalam o Alaikum! I need help choosing an abaya.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-[#111111] text-[#BFB27E] py-3 rounded-full text-xs font-bold uppercase tracking-wider"
+                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#161310] via-[#2A2217] to-[#161310] text-[#E5C97B] border border-[#C59B41]/30 py-3 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <span>WhatsApp Support</span>
@@ -306,11 +306,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   onOpenCart
 }) => {
   return (
-    <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-3 left-3 right-3 h-14 bg-[#111111] rounded-full flex justify-around items-center z-40 shadow-xl border border-white/10 px-2">
+    <nav aria-label="Mobile Navigation" className="md:hidden fixed bottom-3 left-3 right-3 h-14 bg-gradient-to-r from-[#12100E] via-[#221B12] to-[#12100E] rounded-full flex justify-around items-center z-40 shadow-xl border border-[#C59B41]/35 px-2">
       <button
         onClick={() => onNavigate('home')}
         className={`flex-1 flex flex-col items-center justify-center transition-colors ${
-          currentTab === 'home' ? 'text-[#BFB27E]' : 'text-white/55 hover:text-white/85'
+          currentTab === 'home' ? 'text-[#E5C97B]' : 'text-white/60 hover:text-white/90'
         }`}
       >
         <Home className="w-4.5 h-4.5" />
@@ -320,7 +320,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       <button
         onClick={() => onNavigate('shop')}
         className={`flex-1 flex flex-col items-center justify-center transition-colors ${
-          currentTab === 'shop' ? 'text-[#BFB27E]' : 'text-white/55 hover:text-white/85'
+          currentTab === 'shop' ? 'text-[#E5C97B]' : 'text-white/60 hover:text-white/90'
         }`}
       >
         <Store className="w-4.5 h-4.5" />
@@ -329,12 +329,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
       <button
         onClick={onOpenCart}
-        className="flex-1 flex flex-col items-center justify-center relative text-white/55 hover:text-white/85 transition-colors"
+        className="flex-1 flex flex-col items-center justify-center relative text-white/60 hover:text-white/90 transition-colors"
       >
         <ShoppingBag className="w-4.5 h-4.5" />
         <span className="text-[8px] tracking-wider uppercase font-medium mt-1">Cart</span>
         {cartCount > 0 && (
-          <span className="absolute top-0 right-1/4 bg-[#BFB27E] text-[#111111] font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center tabular-nums">
+          <span className="absolute top-0 right-1/4 bg-gradient-to-br from-[#E5C97B] via-[#C59B41] to-[#9E7622] text-[#111111] font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center tabular-nums">
             {cartCount}
           </span>
         )}
@@ -343,7 +343,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       <button
         onClick={() => onNavigate('reviews')}
         className={`flex-1 flex flex-col items-center justify-center transition-colors ${
-          currentTab === 'reviews' ? 'text-[#BFB27E]' : 'text-white/55 hover:text-white/85'
+          currentTab === 'reviews' ? 'text-[#E5C97B]' : 'text-white/60 hover:text-white/90'
         }`}
       >
         <Heart className="w-4.5 h-4.5" />

@@ -232,6 +232,14 @@ export default function App() {
         trackViewContent(found);
         return;
       }
+      if (isLoading || products.length === 0) {
+        setSelectedProduct(null);
+        setCurrentTab('product-loading');
+        return;
+      }
+      setCurrentTab('shop');
+      setSelectedProduct(null);
+      return;
     }
 
     if (cleanPath === '/shop') {
@@ -354,7 +362,7 @@ export default function App() {
   const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FAFAFA] text-[#111111]">
+    <div className="relative min-h-screen flex flex-col bg-gradient-to-b from-[#FCFBF8] via-[#FAFAFA] to-[#F7F3EA] text-[#111111]">
       {/* Luxury Color Drip & Ambient Firefly Starlight Background */}
       <LuxuryBackgroundEffects />
 
@@ -447,6 +455,13 @@ export default function App() {
             onBack={() => navigateTo('home')}
             onNavigateToShop={() => navigateTo('shop')}
           />
+        ) : currentTab === 'product-loading' ? (
+          <div className="max-w-4xl mx-auto px-4 py-20 text-center">
+            <div className="w-9 h-9 border-2 border-[#C59B41] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-xs uppercase tracking-widest text-[#8C681B] font-bold">
+              Loading Abaya Details...
+            </p>
+          </div>
         ) : currentTab === 'product' && selectedProduct ? (
           <ProductDetail
             product={selectedProduct}
@@ -482,7 +497,7 @@ export default function App() {
             {/* Featured Collection Section */}
             <div className="max-w-7xl mx-auto px-1.5 sm:px-4 pt-5 sm:pt-7">
               <div className="text-center max-w-xl mx-auto mb-1 sm:mb-2 px-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8C7E4B] block">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8C681B] block">
                   Handcrafted Atelier
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111111] uppercase tracking-wider mt-1">

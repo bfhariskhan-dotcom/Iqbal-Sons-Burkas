@@ -69,7 +69,7 @@ export const CustomCursor: React.FC = () => {
       style={{
         opacity: 0,
         background:
-          'radial-gradient(circle, rgba(191, 178, 126, 0.16) 0%, rgba(191, 178, 126, 0.06) 40%, transparent 70%)',
+          'radial-gradient(circle, rgba(197, 155, 65, 0.17) 0%, rgba(197, 155, 65, 0.06) 40%, transparent 70%)',
         willChange: 'transform, opacity'
       }}
     />

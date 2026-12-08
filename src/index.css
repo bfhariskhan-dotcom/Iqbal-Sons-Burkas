@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --gold: #BFB27E;
-  --gold-dark: #9E915D;
-  --gold-light: #F4F1E6;
-  --gold-border: #E6E0CC;
+  --gold: #C59B41;
+  --gold-light-foil: #E5C97B;
+  --gold-dark: #8C681B;
+  --gold-light: #FBF7EC;
+  --gold-border: #E4D7BA;
   --dark: #111111;
-  --dark-soft: #1D1D1D;
+  --dark-soft: #231D15;
   --bg: #FAFAFA;
   --soft: #FFFFFF;
-  --border: #EAE5D9;
+  --border: #E4D7BA;
   --text-muted: #777777;
 }
 
@@ -17,6 +18,13 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
   font-family: 'Outfit', sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: #C59B41 #F5EFE2;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #C59B41 #F5EFE2;
 }
 
 .font-serif {
@@ -27,23 +35,28 @@
   font-family: 'Outfit', sans-serif;
 }
 
-/* Custom Scrollbars */
+/* Luxury Metallic Champagne-Gold Scrollbars Everywhere */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: #F5EFE2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: linear-gradient(180deg, #E5C97B 0%, #C59B41 55%, #8C681B 100%);
   border-radius: 9999px;
+  border: 1px solid #F5EFE2;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, #E5C97B 0%, #C59B41 55%, #8C681B 100%);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold);
+  background: linear-gradient(180deg, #DFBE66 0%, #B0862B 55%, #735312 100%);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -52,6 +65,19 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Reusable Luxury Gold & Obsidian Gradients */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #E6CA7A 0%, #C59B41 50%, #9E7622 100%);
+}
+
+.bg-dark-gold-gradient {
+  background: linear-gradient(135deg, #161310 0%, #272017 50%, #111111 100%);
+}
+
+.bg-champagne-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF7EE 60%, #F4ECDA 100%);
 }
 
 /* Lightweight GPU-Composited Marquee for Top Announcement Bar */
